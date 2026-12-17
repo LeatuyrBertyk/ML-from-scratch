@@ -130,7 +130,9 @@ class LogisticRegression(ClassifierMixin, BaseEstimator):
 
             train_probs = sigmoid(X_b @ theta)
             self.history_["train_loss"].append(binary_cross_entropy(y_bin, train_probs))
-            self.history_["train_acc"].append(accuracy_score(y_bin, (train_probs >= 0.5).astype(float)))
+            self.history_["train_acc"].append(
+                accuracy_score(y_bin, (train_probs >= 0.5).astype(float))
+            )
 
             if X_val_b is not None and y_val_bin is not None:
                 val_probs = sigmoid(X_val_b @ theta)

@@ -65,7 +65,11 @@ class LinearSVM(ClassifierMixin, BaseEstimator):
         self.history_: dict[str, list[float]] = {"loss": []}
 
     def _compute_objective(
-        self, X: NDArray[np.float64], y_signed: NDArray[np.float64], w: NDArray[np.float64], b: float
+        self,
+        X: NDArray[np.float64],
+        y_signed: NDArray[np.float64],
+        w: NDArray[np.float64],
+        b: float,
     ) -> float:
         margins = 1.0 - y_signed * (X @ w + b)
         hinge = np.maximum(0.0, margins)

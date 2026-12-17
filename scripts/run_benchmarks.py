@@ -7,8 +7,9 @@ prints a Markdown summary table, and generates publication-ready figures in asse
 from __future__ import annotations
 
 import time
+from collections.abc import Callable
 from pathlib import Path
-from typing import Any, Callable
+from typing import Any
 
 import matplotlib
 
@@ -253,7 +254,9 @@ def main() -> None:
             "From Scratch",
             True,
             False,
-            lambda: LinearSVM(C=2.0, learning_rate=0.02, epochs=500, batch_size=32, random_state=42),
+            lambda: LinearSVM(
+                C=2.0, learning_rate=0.02, epochs=500, batch_size=32, random_state=42
+            ),
         ),
         (
             "SVC RBF (Sklearn)",

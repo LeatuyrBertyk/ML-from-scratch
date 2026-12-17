@@ -17,7 +17,9 @@ def test_decision_tree_matches_sklearn_on_iris(criterion: str) -> None:
     )
 
     scratch = DecisionTreeClassifier(criterion=criterion, max_depth=4).fit(X_train, y_train)
-    sk = SklearnDecisionTree(criterion=criterion, max_depth=4, random_state=42).fit(X_train, y_train)
+    sk = SklearnDecisionTree(
+        criterion=criterion, max_depth=4, random_state=42
+    ).fit(X_train, y_train)
 
     assert scratch.score(X_test, y_test) >= 0.88
     assert abs(scratch.score(X_test, y_test) - sk.score(X_test, y_test)) <= 0.08
