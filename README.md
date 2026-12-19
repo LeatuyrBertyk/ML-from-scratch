@@ -103,8 +103,8 @@ Learning-ML/
 ### 1. Installation
 
 ```bash
-git clone https://github.com/LeatuyrBertyk/Learning-ML.git
-cd Learning-ML
+git clone https://github.com/LeatuyrBertyk/ML-from-scratch.git
+cd ML-from-scratch
 
 # Create and activate a virtual environment (optional but recommended)
 python -m venv .venv
